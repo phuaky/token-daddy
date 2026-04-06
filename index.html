@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Daddy - An Investment Thesis on Compute Power</title>
+  <meta name="description" content="Power has always meant controlling what others can't quit. In the AI age, that thing is compute. An investment thesis on the new scarcity.">
+  <meta property="og:title" content="Token Daddy - The New Power Archetype">
+  <meta property="og:description" content="Sugar daddies have money. Drug lords have drugs. Token daddies have compute. An investment thesis on AI-age scarcity.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://token-daddy.kuanyu.dev">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #1a1a26;
+      --text: #e4e4eb;
+      --text-dim: #8888a0;
+      --accent: #7c5cff;
+      --accent-glow: rgba(124, 92, 255, 0.15);
+      --green: #34d399;
+      --red: #f87171;
+      --orange: #fb923c;
+      --gold: #fbbf24;
+      --border: #1e1e2e;
+      --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #fff 0%, #7c5cff 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-hook {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--text-dim);
+      padding: 16px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .hero-hook span { color: var(--accent); }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 40px 0 16px;
+      color: var(--text);
+    }
+
+    .section-sub {
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    p { margin-bottom: 20px; }
+
+    /* Archetype Grid */
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .archetype-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .archetype-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .archetype-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .archetype-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .archetype-name {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .archetype-commodity {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .archetype-desc {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* Difference Cards */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .diff-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .diff-number {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .diff-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .diff-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .diff-old, .diff-new {
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .diff-old {
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+    }
+
+    .diff-new {
+      background: rgba(124, 92, 255, 0.08);
+      border: 1px solid rgba(124, 92, 255, 0.2);
+    }
+
+    .diff-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .diff-old .diff-label { color: var(--red); }
+    .diff-new .diff-label { color: var(--accent); }
+
+    /* Escape Curve */
+    .curve-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .curve-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .curve-label {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .curve-visual {
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .curve-box.inverted { border-color: var(--accent); }
+    .curve-box.inverted .curve-visual { color: var(--accent); }
+
+    .curve-caption {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .curve-caption strong { color: var(--text); }
+
+    /* Stack Layers */
+    .stack {
+      margin: 40px 0;
+    }
+
+    .stack-layer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .stack-layer:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .stack-position {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      min-width: 80px;
+    }
+
+    .stack-info h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stack-info p {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    .stack-players {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Flow Diagram */
+    .flow {
+      margin: 40px 0;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-dim);
+    }
+
+    .flow .highlight-text { color: var(--accent); }
+    .flow .green-text { color: var(--green); }
+    .flow .gold-text { color: var(--gold); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Risk Cards */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .risk-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .risk-severity {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .risk-severity.high { color: var(--red); }
+    .risk-severity.medium { color: var(--orange); }
+    .risk-severity.low { color: var(--gold); }
+
+    .risk-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .risk-card p {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* Takeaway */
+    .takeaway-list {
+      list-style: none;
+      margin: 40px 0;
+    }
+
+    .takeaway-list li {
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .takeaway-list li strong {
+      color: var(--accent);
+    }
+
+    /* Blockquote */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 32px 0;
+      background: var(--accent-glow);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--text-dim);
+    }
+
+    blockquote strong { color: var(--text); font-style: normal; }
+
+    /* Footer */
+    footer {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* Nav */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 100px 0 60px; }
+      section { padding: 60px 0; }
+      .diff-compare { grid-template-columns: 1fr; }
+      .curve-container { grid-template-columns: 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stack-layer { grid-template-columns: 1fr; gap: 8px; }
+      .stack-players { text-align: left; }
+      .stack-position { min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>token</span>daddy</div>
+      <ul class="nav-links">
+        <li><a href="#taxonomy">Taxonomy</a></li>
+        <li><a href="#different">What's Different</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#risks">Risks</a></li>
+        <li><a href="#moves">Moves</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="container">
+    <div class="hero">
+      <div class="hero-label">An Investment Thesis</div>
+      <h1>Token Daddy</h1>
+      <p class="hero-sub">
+        Sugar daddies have money. Drug lords have drugs. Oil sheiks have oil.
+        In the AI age, the person holding the GPUs decides who gets to build.
+      </p>
+      <div class="hero-hook">
+        <span>$690B</span> in hyperscaler capex (2026) &mdash; and every GPU is pre-sold through Q3
+      </div>
+    </div>
+
+    <!-- Taxonomy -->
+    <section id="taxonomy">
+      <h2>The Power Taxonomy</h2>
+      <p class="section-sub">Power has always meant one thing: controlling a scarce resource that others can't quit. The commodity changes. The game doesn't.</p>
+
+      <div class="archetype-grid">
+        <div class="archetype-card">
+          <div class="archetype-icon">💰</div>
+          <div class="archetype-name">Sugar Daddy</div>
+          <div class="archetype-commodity">CAPITAL</div>
+          <div class="archetype-desc">Controls money. Others need it for lifestyle. The gentlest leash. Looks like generosity, feels like freedom, tightens through lifestyle inflation.</div>
+        </div>
+        <div class="archetype-card">
+          <div class="archetype-icon">💊</div>
+          <div class="archetype-name">Drug Lord</div>
+          <div class="archetype-commodity">NARCOTICS</div>
+          <div class="archetype-desc">Controls the chemical supply. Dependency self-reinforces through biology. The controller's work is front-loaded. After that, chemistry handles the rest.</div>
+        </div>
+        <div class="archetype-card">
+          <div class="archetype-icon">👤</div>
+          <div class="archetype-name">Pimp</div>
+          <div class="archetype-commodity">PEOPLE</div>
+          <div class="archetype-desc">Controls access to human capital through layered coercion. Fear, isolation, debt, identity destruction. A cage with an invisible door.</div>
+        </div>
+        <div class="archetype-card">
+          <div class="archetype-icon">🛢️</div>
+          <div class="archetype-name">Oil Sheik</div>
+          <div class="archetype-commodity">ENERGY</div>
+          <div class="archetype-desc">Controls the pipe. One valve, millions of endpoints. Power from geological luck, not skill. Turn it down 10% and economies collapse.</div>
+        </div>
+        <div class="archetype-card">
+          <div class="archetype-icon">🔫</div>
+          <div class="archetype-name">War Lord</div>
+          <div class="archetype-commodity">FIREPOWER</div>
+          <div class="archetype-desc">Controls safety through force. The same weapons point outward (protection) and inward (coercion). The only archetype that provides a real service alongside the exploitation.</div>
+        </div>
+        <div class="archetype-card highlight">
+          <div class="archetype-icon">🖥️</div>
+          <div class="archetype-name">Token Daddy</div>
+          <div class="archetype-commodity">COMPUTE / INFERENCE</div>
+          <div class="archetype-desc">Controls the GPUs, the API keys, the rate limits. In 2026, developers can't think without tokens. Cut the key, the agent goes dark. The new archetype.</div>
+        </div>
+      </div>
+
+      <blockquote>
+        <strong>The pattern:</strong> Find the bottleneck, sit on it, make others come to you. The commodity changes every era. Land, cotton, oil, data, compute. The playbook is identical.
+      </blockquote>
+    </section>
+
+    <!-- What's Different -->
+    <section id="different">
+      <h2>Why Token Daddy Breaks the Pattern</h2>
+      <p class="section-sub">Token Daddy is a different animal from the oil sheik. The dependency mechanics don't map to any physical commodity.</p>
+
+      <div class="diff-grid">
+        <div class="diff-card">
+          <div class="diff-number">01</div>
+          <div class="diff-title">Invisible Dependency</div>
+          <p>Oil has tankers and pipelines. You can see them. Drugs have withdrawal symptoms. You can feel them. Token dependency hides inside every API call, every automated workflow. Most builders don't realize they're in a power relationship until the tokens stop flowing.</p>
+          <div class="diff-compare">
+            <div class="diff-old">
+              <div class="diff-label">Physical Commodities</div>
+              Visible infrastructure. Tankers, pipelines, warehouses. You can see the dependency.
+            </div>
+            <div class="diff-new">
+              <div class="diff-label">Compute / Tokens</div>
+              Buried in API calls. Invisible until revoked. People don't realize they're dependent.
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-card">
+          <div class="diff-number">02</div>
+          <div class="diff-title">Burn on Use</div>
+          <p>You can stockpile oil. You can save money. You can hoard weapons. Tokens burn the instant you use them. Gone. Not a one-time purchase. A continuous drip feed. The Token Daddy rents you the ability to function, second by second.</p>
+          <div class="diff-compare">
+            <div class="diff-old">
+              <div class="diff-label">Physical Commodities</div>
+              Stockpilable. Buy once, reduce dependency. Hoard to build a buffer.
+            </div>
+            <div class="diff-new">
+              <div class="diff-label">Compute / Tokens</div>
+              Non-stockpilable. Burned on use. Continuous drip. Can't build a buffer.
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-card">
+          <div class="diff-number">03</div>
+          <div class="diff-title">The Pipe is Also a Camera</div>
+          <p>The oil sheik doesn't know which machines burn his oil. The drug lord doesn't watch you take the hit. The Token Daddy gets full telemetry bundled with every unit of supply. Every API call reveals what you're building, who your users are, what your competitive edge is. Supply and surveillance, packaged together. The pipe IS the camera.</p>
+          <div class="diff-compare">
+            <div class="diff-old">
+              <div class="diff-label">Physical Commodities</div>
+              Controller is blind after transfer. Can't see what you do with the supply.
+            </div>
+            <div class="diff-new">
+              <div class="diff-label">Compute / Tokens</div>
+              Full telemetry. Every prompt, every response, every usage pattern visible to the supplier.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inverted Escape Curve -->
+    <section>
+      <h2>The Inverted Escape Curve</h2>
+      <p class="section-sub">Token Daddy is the only power archetype where getting better at your craft makes you <em>more</em> dependent, not less.</p>
+
+      <div class="curve-container">
+        <div class="curve-box">
+          <div class="curve-label">EVERY OTHER ARCHETYPE</div>
+          <div class="curve-visual">
+  Dependency
+    ▲
+    │ ╲
+    │  ╲
+    │   ╲
+    │    ╲
+    │     ╲───────
+    │
+    └──────────────▶
+         Skill Level</div>
+          <p class="curve-caption"><strong>More skill = less dependency.</strong> Earn your own money, build renewables, arm yourself. Competence is the escape hatch.</p>
+        </div>
+        <div class="curve-box inverted">
+          <div class="curve-label">TOKEN DADDY</div>
+          <div class="curve-visual">
+  Dependency
+    ▲
+    │        ╱─────
+    │       ╱
+    │      ╱
+    │     ╱
+    │    ╱
+    │
+    └──────────────▶
+         Skill Level</div>
+          <p class="curve-caption"><strong>More skill = more dependency.</strong> A beginner uses 1K tokens/day. An expert deploying production agents uses 10M. Competence is the trap.</p>
+        </div>
+      </div>
+
+      <blockquote>
+        Drug addicts know they're addicted. Token addicts think they're building the future. Every agent you deploy, every workflow you automate, every customer you serve with AI deepens the dependency. <strong>You build your own cage and call it innovation.</strong>
+      </blockquote>
+    </section>
+
+    <!-- Investment Thesis -->
+    <section id="thesis">
+      <h2>The Investment Thesis</h2>
+      <p class="section-sub">If compute is the new oil, where in the stack do you put your money? Five layers, each with a different risk/reward profile.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">$690B</div>
+          <div class="stat-label">Hyperscaler Capex 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">92%</div>
+          <div class="stat-label">NVIDIA GPU Market Share</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">36-52w</div>
+          <div class="stat-label">GPU Lead Times</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2/3</div>
+          <div class="stat-label">Compute Now Inference</div>
+        </div>
+      </div>
+
+      <h3>The Five Layers</h3>
+
+      <div class="stack">
+        <div class="stack-layer">
+          <div class="stack-position">Layer 5<br>Chipmakers</div>
+          <div class="stack-info">
+            <h4>Silicon Foundry</h4>
+            <p>The bedrock. Whoever fabricates the chips sits at the bottom of the entire compute stack. Highest moat, longest cycles, most capital-intensive.</p>
+          </div>
+          <div class="stack-players">NVIDIA, AMD, TSMC</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-position">Layer 4<br>Cloud Infra</div>
+          <div class="stack-info">
+            <h4>Hyperscaler GPU Farms</h4>
+            <p>The oil rigs of AI. Spending $200B+ each on data centers. Power capacity is the new bottleneck - 68 GW needed by 2027.</p>
+          </div>
+          <div class="stack-players">AWS, Azure, GCP</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-position">Layer 3<br>Model Labs</div>
+          <div class="stack-info">
+            <h4>Frontier Model Providers</h4>
+            <p>They train the models that create the token demand. Pricing power comes from capability gaps - but those gaps are closing fast.</p>
+          </div>
+          <div class="stack-players">OpenAI, Anthropic, Google</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-position">Layer 2<br>Inference</div>
+          <div class="stack-info">
+            <h4>Inference Platforms</h4>
+            <p>The distribution layer. Making tokens cheap and fast. Fireworks at $315M ARR (+416% YoY). This is where the volume game plays out.</p>
+          </div>
+          <div class="stack-players">Fireworks, Together, Groq</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-position">Layer 1<br>Application</div>
+          <div class="stack-info">
+            <h4>AI-Native Applications</h4>
+            <p>The end consumers of tokens. Cursor, Perplexity, Claude Code. They create the addicts. Highest margin per user, but fully dependent on layers below.</p>
+          </div>
+          <div class="stack-players">Cursor, Perplexity, Notion AI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Money Flows -->
+    <section>
+      <h2>Where the Money Flows</h2>
+      <p class="section-sub">Follow the tokens upstream. Value accrues differently at each layer.</p>
+
+      <div class="flow">
+  Developer writes code with AI copilot
+          │
+          ▼
+  App layer burns tokens  ─────────── <span class="highlight-text">$3-25/M tokens to model provider</span>
+          │
+          ▼
+  Model provider runs inference  ──── <span class="green-text">$0.10-3.00/M tokens via inference platform</span>
+          │
+          ▼
+  Inference platform rents GPUs  ──── <span class="gold-text">$2.35/hr per H100 (up 40% YoY)</span>
+          │
+          ▼
+  Cloud provider buys hardware  ───── <span class="highlight-text">$200B+ capex per hyperscaler</span>
+          │
+          ▼
+  NVIDIA ships silicon  ──────────── <span class="green-text">$51B+ data center revenue (66% YoY growth)</span></div>
+
+      <h3>The Margin Stack</h3>
+      <p>Token prices dropped 80% in a year for end users. GPU rental costs rose 40%. That compression tells you exactly where value pools: <strong>infrastructure eats the margin.</strong></p>
+      <p>End-user pricing is deflationary. Infrastructure pricing is inflationary. Build at the app layer, you're in a race to the bottom on price while input costs climb. Build at the infrastructure layer, you're riding the shortage premium into insatiable demand.</p>
+
+      <blockquote>
+        DeepSeek V3.2 charges $0.14/M input tokens. Claude Opus charges $5.00. That's a 36x spread. The pricing power sits with whoever has the best model AND the most compute, not one or the other.
+      </blockquote>
+    </section>
+
+    <!-- Risks -->
+    <section id="risks">
+      <h2>What Kills the Token Daddy</h2>
+      <p class="section-sub">Every power archetype has a structural weakness. The Token Daddy's is simple: compute, unlike drugs, can be replicated.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div class="risk-severity high">HIGH RISK</div>
+          <h4>Open-Source Catches Up</h4>
+          <p>If Llama 5 or Mistral Large matches frontier quality, the model layer loses pricing power overnight. Inference becomes a commodity.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity high">HIGH RISK</div>
+          <h4>Local Inference Goes Mainstream</h4>
+          <p>Apple M-series chips running 70B models locally. If on-device inference gets good enough, the Token Daddy becomes a Splenda Daddy.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity medium">MEDIUM RISK</div>
+          <h4>GPU Supply Normalizes</h4>
+          <p>Blackwell production ramps. TSMC capacity expands. The shortage premium evaporates by late 2027. Timing matters - scarcity won't last forever.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity medium">MEDIUM RISK</div>
+          <h4>Custom Silicon Fragments NVIDIA</h4>
+          <p>Google TPUs, Amazon Trainium, AMD MI450. If hyperscalers build their own, NVIDIA's 92% share erodes. The moat is deep but not permanent.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity low">LOWER RISK</div>
+          <h4>Efficiency Gains Reduce Demand</h4>
+          <p>Better distillation, quantization, caching. Models get cheaper to run. But history says efficiency gains get consumed by new use cases (Jevons Paradox).</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity low">LOWER RISK</div>
+          <h4>Regulatory Intervention</h4>
+          <p>Antitrust action against compute monopolies. Unlikely before 2028 in the US. EU might move faster but enforcement is slow.</p>
+        </div>
+      </div>
+
+      <blockquote>
+        <strong>The fragility thesis:</strong> Token Daddy's power is the most fragile of all six. Drugs rewire your brain chemistry. You can't engineer your way out of that. Compute? Someone builds a better open-source model, runs it locally, walks away. The monopoly holds only as long as frontier models require massive infrastructure.
+      </blockquote>
+    </section>
+
+    <!-- Actionable Moves -->
+    <section id="moves">
+      <h2>The Moves</h2>
+      <p class="section-sub">Knowing the map isn't enough. Here's how to play it.</p>
+
+      <ul class="takeaway-list">
+        <li><strong>For investors:</strong> Infrastructure over applications. GPU rental companies, data center REITs, power utilities near major data center corridors. The pick-and-shovel play is boring. It's also where the reliable margin lives while the shortage holds.</li>
+        <li><strong>For builders:</strong> Build on the assumption that token costs drop 10x in 18 months, but access stays constrained. Design for efficiency now, scale when costs collapse. Lock in compute commitments early. The waitlist is real.</li>
+        <li><strong>For the ambitious:</strong> Become the Token Daddy. Aggregate GPU capacity. Build inference infrastructure. The margin between wholesale GPU rental and retail token pricing is huge. And it's growing.</li>
+        <li><strong>Short-term (2026):</strong> The shortage is real. Every GPU shipping through Q3 is pre-sold. H100 rental up 40% YoY. Ride the scarcity premium. NVIDIA data center revenue grew 66% and they're still supply-constrained.</li>
+        <li><strong>Medium-term (2027-2028):</strong> Watch for the supply normalization inflection. When Blackwell production saturates and TSMC capacity catches up, the shortage premium evaporates fast. The smart money exits infrastructure overweight and rotates into application-layer winners.</li>
+        <li><strong>Long-term (2029+):</strong> Inference becomes a utility, like electricity. The Token Daddy of 2029 isn't the one with the most GPUs - it's the one with the best model AND the deepest distribution. The game shifts from "who has compute" to "who has the best use of compute."</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p style="margin-bottom: 8px;">
+        <strong>Token Daddy</strong> - An investment thesis by <a href="https://kuanyu.dev">Kuan Yu</a>
+      </p>
+      <p style="margin-bottom: 8px;">
+        Built with AI. Shipped from Singapore. April 2026.
+      </p>
+      <p>
+        <a href="https://github.com/phuaky/token-daddy">View on GitHub</a>
+      </p>
+    </footer>
+  </div>
+
+</body>
+</html>
