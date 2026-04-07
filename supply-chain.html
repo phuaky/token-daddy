@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Supply Chain: 7 Layers of Compute Investment</title>
+  <meta name="description" content="End-to-end map of the AI compute supply chain. 7 layers, 30+ companies, revenue breakdowns, margins, and where to invest.">
+  <meta property="og:title" content="Token Daddy Supply Chain: Where to Invest">
+  <meta property="og:description" content="Tokens flow downstream. Margins flow upstream. 7 layers of the compute stack, mapped with real financials.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://token-daddy.kuanyu.dev/supply-chain">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #1a1a26;
+      --text: #e4e4eb;
+      --text-dim: #8888a0;
+      --accent: #7c5cff;
+      --accent-glow: rgba(124, 92, 255, 0.15);
+      --green: #34d399;
+      --red: #f87171;
+      --orange: #fb923c;
+      --gold: #fbbf24;
+      --blue: #60a5fa;
+      --border: #1e1e2e;
+      --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-weight: 700; font-size: 16px; }
+    .nav-logo a { color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 120px 0 60px; text-align: center; position: relative; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none; }
+    .hero-label { font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+    h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 28px; background: linear-gradient(135deg, #fff 0%, #7c5cff 50%, #34d399 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 20px; color: var(--text-dim); max-width: 680px; margin: 0 auto 40px; line-height: 1.6; }
+
+    /* Sections */
+    section { padding: 60px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
+    h3 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+    .section-sub { color: var(--text-dim); margin-bottom: 32px; font-size: 17px; }
+    p { margin-bottom: 16px; }
+
+    /* Layer Header */
+    .layer-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .layer-badge { font-family: var(--mono); font-size: 13px; color: var(--bg); background: var(--accent); padding: 4px 10px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+    .layer-title { font-size: 24px; font-weight: 700; }
+    .layer-desc { font-size: 14px; color: var(--text-dim); margin-left: auto; font-family: var(--mono); }
+
+    /* Company Table */
+    .company-table { width: 100%; border-collapse: collapse; margin: 20px 0 32px; font-size: 14px; }
+    .company-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); color: var(--text-dim); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .company-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .company-table tr:hover { background: var(--bg-card); }
+    .company-table .company-name { font-weight: 700; color: var(--text); }
+    .company-table .ticker { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .company-table .highlight-cell { color: var(--green); font-weight: 600; }
+    .company-table .warn-cell { color: var(--red); }
+    .company-table .dim { color: var(--text-dim); }
+
+    /* Play Card */
+    .play-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .play-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .play-label.buy { color: var(--green); }
+    .play-label.avoid { color: var(--red); }
+    .play-label.watch { color: var(--gold); }
+    .play-card p { margin: 0; font-size: 15px; color: var(--text-dim); }
+    .play-card strong { color: var(--text); }
+
+    /* Margin Bar */
+    .margin-bars { margin: 32px 0; }
+    .margin-bar-item { display: grid; grid-template-columns: 160px 1fr 60px; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 14px; }
+    .margin-bar-label { color: var(--text); font-weight: 500; text-align: right; }
+    .margin-bar-track { height: 20px; background: var(--bg-card); border-radius: 4px; border: 1px solid var(--border); overflow: hidden; }
+    .margin-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--green)); }
+    .margin-bar-fill.negative { background: linear-gradient(90deg, var(--red), #991b1b); }
+    .margin-bar-value { font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
+
+    /* Invest Tier */
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+    .tier-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .tier-card.t1 { border-color: var(--green); }
+    .tier-card.t2 { border-color: var(--accent); }
+    .tier-card.t3 { border-color: var(--gold); }
+    .tier-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .tier-card.t1 .tier-label { color: var(--green); }
+    .tier-card.t2 .tier-label { color: var(--accent); }
+    .tier-card.t3 .tier-label { color: var(--gold); }
+    .tier-card h4 { font-size: 16px; margin-bottom: 4px; }
+    .tier-card .tier-ticker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    .tier-card .tier-reason { font-size: 13px; color: var(--text-dim); }
+
+    /* Flow Diagram */
+    .flow-box { font-family: var(--mono); font-size: 14px; line-height: 1.5; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; overflow-x: auto; white-space: pre; color: var(--text-dim); margin: 32px 0; }
+    .flow-box .hl { color: var(--accent); }
+    .flow-box .gr { color: var(--green); }
+    .flow-box .gl { color: var(--gold); }
+    .flow-box .rd { color: var(--red); }
+
+    /* Blockquote */
+    blockquote { border-left: 3px solid var(--accent); padding: 16px 24px; margin: 28px 0; background: var(--accent-glow); border-radius: 0 8px 8px 0; font-style: italic; color: var(--text-dim); }
+    blockquote strong { color: var(--text); font-style: normal; }
+
+    /* Footer */
+    footer { padding: 60px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 14px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 100px 0 50px; }
+      section { padding: 48px 0; }
+      .nav-links { display: none; }
+      .layer-header { flex-wrap: wrap; }
+      .layer-desc { margin-left: 0; }
+      .company-table { font-size: 12px; }
+      .company-table th, .company-table td { padding: 8px 6px; }
+      .margin-bar-item { grid-template-columns: 100px 1fr 50px; }
+      .tier-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo"><a href="/"><span>token</span>daddy</a></div>
+      <ul class="nav-links">
+        <li><a href="/">Thesis</a></li>
+        <li><a href="/anthropic">Anthropic</a></li>
+        <li><a href="/supply-chain" class="active">Supply Chain</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div class="hero">
+      <div class="hero-label">Investment Map</div>
+      <h1>7 Layers of Compute</h1>
+      <p class="hero-sub">
+        Tokens flow downstream. Margins flow upstream. Here's the full supply chain, mapped with real financials, so you know where to put your money.
+      </p>
+    </div>
+
+    <!-- L1 -->
+    <section id="l1">
+      <div class="layer-header">
+        <span class="layer-badge">L1</span>
+        <span class="layer-title">Raw Materials</span>
+        <span class="layer-desc">Silicon, Memory, Fiber</span>
+      </div>
+      <p>Every AI chip starts as a silicon wafer. Every GPU needs HBM memory. Every data center needs fiber optic cables. This is the foundation of the stack.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>AI Revenue</th><th>AI %</th><th>Op Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">SK Hynix</span><br><span class="ticker">000660</span></td><td>HBM memory (#1, 60% share)</td><td>~$30B</td><td>~40%+</td><td class="highlight-cell">49%</td><td class="highlight-cell">+50%</td></tr>
+          <tr><td><span class="company-name">Micron</span><br><span class="ticker">MU</span></td><td>HBM, DRAM, SSDs</td><td>$20.75B</td><td>56%</td><td class="highlight-cell">47%</td><td class="highlight-cell">+50%</td></tr>
+          <tr><td><span class="company-name">Samsung</span><br><span class="ticker">005930</span></td><td>HBM (#2), DRAM, NAND</td><td>~$60B semi div</td><td>~18%*</td><td class="highlight-cell">50%+</td><td class="highlight-cell">+208% Q4</td></tr>
+          <tr><td><span class="company-name">Shin-Etsu</span><br><span class="ticker">4063</span></td><td>Silicon wafers (#1)</td><td>N/A</td><td class="dim">N/A</td><td>29%</td><td>+6%</td></tr>
+          <tr><td><span class="company-name">Corning</span><br><span class="ticker">GLW</span></td><td>Fiber optics for DCs</td><td>$6.3B</td><td>38%</td><td>19%</td><td>+35%</td></tr>
+          <tr><td><span class="company-name dim">SUMCO</span><br><span class="ticker">3436</span></td><td class="dim">Silicon wafers (#2)</td><td class="dim">N/A</td><td class="dim">N/A</td><td class="warn-cell">0.3%</td><td class="warn-cell">Declining</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label buy">The play</div><p><strong>HBM memory is the gold.</strong> SK Hynix prints money at 49% margins with 60% market share. Every H100 needs 80GB of HBM3e. Every Blackwell needs 192GB. Memory demand scales linearly with GPU shipments.</p></div>
+      <div class="play-card"><div class="play-label avoid">Avoid</div><p><strong>SUMCO</strong> (0.3% margin, declining revenue). Being the #2 wafer maker with no pricing power is a bad place to be.</p></div>
+    </section>
+
+    <!-- L2 -->
+    <section id="l2">
+      <div class="layer-header">
+        <span class="layer-badge">L2</span>
+        <span class="layer-title">Chip Fabrication</span>
+        <span class="layer-desc">Foundries</span>
+      </div>
+      <p>Someone has to print the transistors. TSMC does it for almost everyone. Samsung and Intel are trying to compete, and both are losing money doing it.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>AI Revenue</th><th>AI %</th><th>Op Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">TSMC</span><br><span class="ticker">TSM</span></td><td>Chip fab (#1, 65% share)</td><td>~$21B</td><td>17-19%</td><td class="highlight-cell">51%</td><td class="highlight-cell">+32%</td></tr>
+          <tr><td><span class="company-name dim">Samsung Foundry</span><br><span class="ticker">005930</span></td><td class="dim">Chip fab (#2)</td><td class="dim">N/A</td><td class="dim">N/A</td><td class="warn-cell">Negative</td><td class="warn-cell">Declining</td></tr>
+          <tr><td><span class="company-name dim">Intel Foundry</span><br><span class="ticker">INTC</span></td><td class="dim">Chip fab (#3)</td><td class="dim">$307M ext.</td><td class="dim">1.7%</td><td class="warn-cell">-50%</td><td class="warn-cell">Losses 4x'd</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label buy">The play</div><p><strong>TSMC is a monopoly in everything but name.</strong> 65% foundry share, 51% operating margins, every AI chip on the planet runs through their fabs. AI revenue CAGR of 54-56% through 2029. Capex jumping to $52-56B in 2026.</p></div>
+      <div class="play-card"><div class="play-label avoid">Avoid</div><p><strong>Samsung Foundry and Intel Foundry</strong> are both hemorrhaging cash trying to catch up. The gap is widening. TSMC's moat comes from yield rates: 80%+ at 3nm vs. Samsung at sub-60%.</p></div>
+    </section>
+
+    <!-- L3 -->
+    <section id="l3">
+      <div class="layer-header">
+        <span class="layer-badge">L3</span>
+        <span class="layer-title">Chip Design & Networking</span>
+        <span class="layer-desc">Architects</span>
+      </div>
+      <p>This is where the highest margins live. NVIDIA designs the chips. Broadcom designs the custom ASICs. Arista builds the networking that connects GPU clusters. They don't make anything physical. They design it, license it to foundries, and collect rent.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>AI Revenue</th><th>AI %</th><th>Op Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">NVIDIA</span><br><span class="ticker">NVDA</span></td><td>GPU design, networking, CUDA</td><td>$197.3B</td><td class="highlight-cell">91%</td><td class="highlight-cell">~60%</td><td class="highlight-cell">+65%</td></tr>
+          <tr><td><span class="company-name">Broadcom</span><br><span class="ticker">AVGO</span></td><td>Custom ASICs, networking</td><td>$8.4B/q</td><td>44%</td><td class="highlight-cell">67% EBITDA</td><td class="highlight-cell">+106% Q1</td></tr>
+          <tr><td><span class="company-name">AMD</span><br><span class="ticker">AMD</span></td><td>MI300/400 GPUs, EPYC CPUs</td><td>$16.6B</td><td>49%</td><td>33%</td><td>+35%</td></tr>
+          <tr><td><span class="company-name">Arista</span><br><span class="ticker">ANET</span></td><td>DC Ethernet switches</td><td>~$6.1B</td><td>68%</td><td class="highlight-cell">43%</td><td>+29%</td></tr>
+          <tr><td><span class="company-name">Marvell</span><br><span class="ticker">MRVL</span></td><td>Custom AI silicon, networking</td><td>~$4.3B</td><td>75%</td><td>34%</td><td>+27%</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label buy">The play</div><p><strong>NVIDIA</strong> is in a class of its own: $216B revenue, $120B net income, 91% from AI. But <strong>Broadcom is the stealth winner.</strong> 77% gross margins, 70% custom ASIC share. They design the chips (Google TPU) that compete with NVIDIA. AI revenue doubled in one quarter.</p></div>
+      <blockquote><strong>Why NVIDIA's margins matter:</strong> 75% gross margin on $216B revenue = $162B in gross profit. That's more gross profit than most companies have total revenue. The CUDA ecosystem lock-in is the moat.</blockquote>
+    </section>
+
+    <!-- L4 -->
+    <section id="l4">
+      <div class="layer-header">
+        <span class="layer-badge">L4</span>
+        <span class="layer-title">Infrastructure</span>
+        <span class="layer-desc">Cloud, Data Centers, Power, Cooling</span>
+      </div>
+      <p>The landlords of compute. Cloud providers rent GPU time. Data center REITs sell physical rack space. Power utilities sell the electricity. Cooling companies keep it all from melting.</p>
+
+      <h3>Cloud Providers</h3>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>Revenue</th><th>AI Segment</th><th>Op Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">AWS</span><br><span class="ticker">AMZN</span></td><td>Cloud, Trainium chips</td><td>$128.7B</td><td>$10B+ custom chips</td><td class="highlight-cell">35%</td><td>+20-24%</td></tr>
+          <tr><td><span class="company-name">Azure</span><br><span class="ticker">MSFT</span></td><td>Cloud, OpenAI API</td><td>$75B+</td><td>$13B AI run rate</td><td class="highlight-cell">~43%</td><td class="highlight-cell">+34-40%</td></tr>
+          <tr><td><span class="company-name">Google Cloud</span><br><span class="ticker">GOOGL</span></td><td>Cloud, TPUs, Vertex AI</td><td>$70B+ run rate</td><td>N/A</td><td>23-30%</td><td class="highlight-cell">+28-48%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Physical Infrastructure & Power</h3>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>Revenue</th><th>AI Exposure</th><th>Op Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">Vertiv</span><br><span class="ticker">VRT</span></td><td>DC cooling, power mgmt</td><td>$10.2B</td><td>Nearly all AI-driven</td><td>22%</td><td class="highlight-cell">+28%</td></tr>
+          <tr><td><span class="company-name">Equinix</span><br><span class="ticker">EQIX</span></td><td>Colocation (280+ DCs)</td><td>$9.2B</td><td>60% of top deals</td><td>20%</td><td>+5-11%</td></tr>
+          <tr><td><span class="company-name">Digital Realty</span><br><span class="ticker">DLR</span></td><td>DC wholesale space</td><td>$6.1B</td><td>20% of bookings</td><td>26%</td><td>+10%</td></tr>
+          <tr><td><span class="company-name">Constellation</span><br><span class="ticker">CEG</span></td><td>Nuclear power</td><td>$25.5B</td><td>20-yr PPAs (Meta)</td><td>12%</td><td>+8%</td></tr>
+          <tr><td><span class="company-name">Vistra</span><br><span class="ticker">VST</span></td><td>Nuclear/gas power</td><td>$17.7B</td><td>PPAs (AWS, Meta)</td><td>11%</td><td>+3% rev</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label buy">The unsexy winners</div><p><strong>Vertiv</strong> has orders up 252% and a $15B backlog. Every GPU deployed needs cooling. Liquid cooling market growing at 31.5% CAGR through 2033. <strong>Power is the bottleneck below the bottleneck.</strong> Constellation and Vistra have signed 20-year PPAs with hyperscalers. Nuclear plants can't be built fast enough.</p></div>
+    </section>
+
+    <!-- L5 -->
+    <section id="l5">
+      <div class="layer-header">
+        <span class="layer-badge">L5</span>
+        <span class="layer-title">Model Labs</span>
+        <span class="layer-desc">Frontier AI</span>
+      </div>
+      <p>They train the models that create all the token demand. Their product is intelligence itself, sold per token. Every company in L7 depends on them. And every one of them is burning cash at industrial scale.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>ARR</th><th>Valuation</th><th>Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">OpenAI</span><br><span class="ticker">Private</span></td><td>GPT models, ChatGPT</td><td>~$25B</td><td>$852B</td><td class="warn-cell">Negative (-$9B/yr)</td><td class="highlight-cell">3x/yr</td></tr>
+          <tr><td><span class="company-name">Anthropic</span><br><span class="ticker">Private</span></td><td>Claude, Claude Code</td><td>~$19B (Mar 26)</td><td>$380B</td><td class="warn-cell">Negative</td><td class="highlight-cell">~10x/yr</td></tr>
+          <tr><td><span class="company-name">DeepMind</span><br><span class="ticker">GOOGL</span></td><td>Gemini models</td><td>Low single-digit B</td><td>Part of Alphabet</td><td class="dim">N/A</td><td class="dim">N/A</td></tr>
+          <tr><td><span class="company-name">Meta AI</span><br><span class="ticker">META</span></td><td>Llama (open-source)</td><td>$2-3B direct</td><td>Part of Meta</td><td class="dim">N/A</td><td>22% (Meta)</td></tr>
+          <tr><td><span class="company-name">Mistral</span><br><span class="ticker">Private</span></td><td>Mistral Large, Mixtral</td><td>~$400M</td><td>$13.7B</td><td class="dim">Not disclosed</td><td class="highlight-cell">~20x/yr</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label watch">Can't invest yet</div><p><strong>All private or embedded in larger companies.</strong> Anthropic's IPO (possibly Oct 2026) would be the first pure-play frontier AI stock. Until then, you're investing through cloud providers (L4) or chip makers (L3). OpenAI burned $9B in 2025, projecting $17B in 2026. The bet is that models get cheaper to run faster than the competition catches up.</p></div>
+    </section>
+
+    <!-- L6 -->
+    <section id="l6">
+      <div class="layer-header">
+        <span class="layer-badge">L6</span>
+        <span class="layer-title">Inference Platforms</span>
+        <span class="layer-desc">Token Distribution</span>
+      </div>
+      <p>They buy GPU time wholesale and sell tokens retail. The spread between cost and price is the business. This is the fastest-growing layer by percentage.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>Revenue</th><th>Valuation</th><th>Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">CoreWeave</span><br><span class="ticker">CRWV</span></td><td>GPU cloud for AI</td><td>$5.1B</td><td>~$35B mkt cap</td><td class="highlight-cell">61% EBITDA</td><td class="highlight-cell">+170%</td></tr>
+          <tr><td><span class="company-name">Fireworks AI</span><br><span class="ticker">Private</span></td><td>Inference API</td><td>$315M ARR</td><td>$4B</td><td>~50% gross</td><td class="highlight-cell">+416%</td></tr>
+          <tr><td><span class="company-name">Together AI</span><br><span class="ticker">Private</span></td><td>Open-source inference</td><td>~$300M-$1B</td><td>$3.3-7.5B</td><td class="dim">N/A</td><td class="highlight-cell">3x+</td></tr>
+          <tr><td><span class="company-name">Groq</span><br><span class="ticker">Private*</span></td><td>LPU inference chips</td><td>~$500M proj</td><td>$6.9B</td><td class="dim">N/A</td><td class="dim">N/A</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label buy">The play</div><p><strong>CoreWeave (CRWV)</strong> is the only public pure-play. 170% revenue growth, 61% EBITDA margins. But more than half of revenue comes from one customer (likely Microsoft). Customer concentration is the risk.</p></div>
+    </section>
+
+    <!-- L7 -->
+    <section id="l7">
+      <div class="layer-header">
+        <span class="layer-badge">L7</span>
+        <span class="layer-title">Applications</span>
+        <span class="layer-desc">Token Consumers</span>
+      </div>
+      <p>The addicts. Every company at this layer is 100% dependent on the layers below. Cursor can't function without inference tokens. If Anthropic raises prices or Together AI goes down, their product breaks. This is the Token Daddy thesis playing out.</p>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>Product</th><th>ARR</th><th>Valuation</th><th>Margin</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">Cursor</span><br><span class="ticker">Private</span></td><td>AI code editor</td><td>~$2B</td><td>$29-50B</td><td class="dim">N/A</td><td class="highlight-cell">10x+</td></tr>
+          <tr><td><span class="company-name">Databricks</span><br><span class="ticker">Private</span></td><td>Data lakehouse + AI</td><td>$5.4B</td><td>$134B</td><td>~Breakeven FCF</td><td class="highlight-cell">+55-65%</td></tr>
+          <tr><td><span class="company-name">Perplexity</span><br><span class="ticker">Private</span></td><td>AI search</td><td>~$200M</td><td>$21.2B</td><td class="dim">N/A</td><td class="highlight-cell">+230%</td></tr>
+          <tr><td><span class="company-name dim">Jasper AI</span><br><span class="ticker">Private</span></td><td class="dim">AI content marketing</td><td class="dim">~$88M</td><td class="dim">~$1.8B</td><td class="dim">N/A</td><td class="warn-cell">-27% from peak</td></tr>
+        </tbody>
+      </table>
+      <div class="play-card"><div class="play-label watch">Winner-take-most</div><p><strong>Cursor at $2B ARR is 10x Perplexity's $200M.</strong> Jasper's revenue declined from its peak, proving that commodity AI features get eaten by platforms when ChatGPT shows up. All private. Watch for Databricks IPO.</p></div>
+    </section>
+
+    <!-- Margin Waterfall -->
+    <section id="margins">
+      <h2>The Margin Waterfall</h2>
+      <p class="section-sub">Gross/operating margins by layer. The pattern: margins are highest where you're closest to the silicon and where you hold a monopoly position.</p>
+      <div class="margin-bars">
+        <div class="margin-bar-item"><div class="margin-bar-label">L3 NVIDIA/AVGO</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 77%"></div></div><div class="margin-bar-value">75-77%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L6 CoreWeave</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 61%"></div></div><div class="margin-bar-value">61%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L2 TSMC</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 60%"></div></div><div class="margin-bar-value">60%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L1 SK Hynix</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 49%"></div></div><div class="margin-bar-value">49%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L4 AWS/Azure</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 40%"></div></div><div class="margin-bar-value">35-43%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L3 Arista</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 43%"></div></div><div class="margin-bar-value">43%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L4 Vertiv</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 22%"></div></div><div class="margin-bar-value">22%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L4 Power</div><div class="margin-bar-track"><div class="margin-bar-fill" style="width: 12%"></div></div><div class="margin-bar-value">10-12%</div></div>
+        <div class="margin-bar-item"><div class="margin-bar-label">L5 Model Labs</div><div class="margin-bar-track"><div class="margin-bar-fill negative" style="width: 30%"></div></div><div class="margin-bar-value warn-cell">Negative</div></div>
+      </div>
+    </section>
+
+    <!-- The Key Insight -->
+    <section id="insight">
+      <h2>The Key Insight</h2>
+      <p class="section-sub">Money flows downstream. Margins flow upstream.</p>
+      <div class="flow-box">
+  <span class="hl">TOKEN FLOW (downstream)</span>          <span class="gr">MARGIN FLOW (upstream)</span>
+
+  L7 Apps pay for tokens      ───▶   L1 Raw materials
+  L6 Inference marks up       ───▶   L2 Fabrication
+  L5 Models charge per token  ───▶   L3 Chip design  <span class="gr">★ HIGHEST MARGINS</span>
+  L4 Cloud rents GPUs         ───▶   L4 Infrastructure
+  L3 Chips sell to cloud      ───▶   L5 Model labs  <span class="rd">(NEGATIVE)</span>
+  L2 Fabs print chips         ───▶   L6 Inference
+  L1 Materials feed fabs      ───▶   L7 Applications</div>
+      <blockquote>Applications (L7) are the most visible. Chips (L3) and memory (L1) capture the most value. <strong>The addiction creates the demand, but the dealer keeps the margin.</strong></blockquote>
+    </section>
+
+    <!-- Investment Tiers -->
+    <section id="invest">
+      <h2>Where to Put Money</h2>
+      <p class="section-sub">Public, investable companies ranked by conviction.</p>
+      <div class="tier-grid">
+        <div class="tier-card t1">
+          <div class="tier-label">Tier 1 - Strongest conviction</div>
+          <h4>NVIDIA</h4>
+          <div class="tier-ticker">NVDA</div>
+          <div class="tier-reason">91% AI revenue, 75% gross margin, +65% growth. The Token Daddy of chip design. CUDA ecosystem lock-in is the moat.</div>
+        </div>
+        <div class="tier-card t1">
+          <div class="tier-label">Tier 1 - Strongest conviction</div>
+          <h4>TSMC</h4>
+          <div class="tier-ticker">TSM</div>
+          <div class="tier-reason">Irreplaceable monopoly. 65% foundry share, 51% operating margin. Every AI chip flows through their fabs. AI CAGR 54-56% through 2029.</div>
+        </div>
+        <div class="tier-card t1">
+          <div class="tier-label">Tier 1 - Strongest conviction</div>
+          <h4>Broadcom</h4>
+          <div class="tier-ticker">AVGO</div>
+          <div class="tier-reason">Stealth winner. 77% gross margins, 70% custom ASIC share. Designs Google TPUs. AI revenue doubling quarterly.</div>
+        </div>
+        <div class="tier-card t2">
+          <div class="tier-label">Tier 2 - Strong conviction</div>
+          <h4>SK Hynix</h4>
+          <div class="tier-ticker">000660</div>
+          <div class="tier-reason">HBM memory monopoly. 49% margins, 60% share. Every GPU needs it. Memory demand scales linearly with chip shipments.</div>
+        </div>
+        <div class="tier-card t2">
+          <div class="tier-label">Tier 2 - Strong conviction</div>
+          <h4>Vertiv</h4>
+          <div class="tier-ticker">VRT</div>
+          <div class="tier-reason">Every GPU needs cooling. Orders +252%, $15B backlog. The unsexy winner. Liquid cooling CAGR 31.5% through 2033.</div>
+        </div>
+        <div class="tier-card t2">
+          <div class="tier-label">Tier 2 - Strong conviction</div>
+          <h4>Arista Networks</h4>
+          <div class="tier-ticker">ANET</div>
+          <div class="tier-reason">68% AI revenue, 43% operating margin. GPU clusters need networking. 800G/1.6T Ethernet is the next wave.</div>
+        </div>
+        <div class="tier-card t3">
+          <div class="tier-label">Tier 3 - Speculative</div>
+          <h4>CoreWeave</h4>
+          <div class="tier-ticker">CRWV</div>
+          <div class="tier-reason">Only public pure-play GPU cloud. 170% growth. But single-customer concentration risk (50%+ from one buyer).</div>
+        </div>
+        <div class="tier-card t3">
+          <div class="tier-label">Tier 3 - Speculative</div>
+          <h4>Micron</h4>
+          <div class="tier-ticker">MU</div>
+          <div class="tier-reason">HBM ramp to $8B run rate, 47% DC margins. #3 behind SK Hynix/Samsung. Solid but not dominant.</div>
+        </div>
+        <div class="tier-card t3">
+          <div class="tier-label">Tier 3 - Speculative</div>
+          <h4>Constellation Energy</h4>
+          <div class="tier-ticker">CEG</div>
+          <div class="tier-reason">Nuclear PPAs with hyperscalers. 20-year contracts. Power is the bottleneck. Down 30% from peak, potential entry.</div>
+        </div>
+      </div>
+
+      <h3>IPO Watchlist (Can't invest yet)</h3>
+      <table class="company-table">
+        <thead>
+          <tr><th>Company</th><th>ARR</th><th>Valuation</th><th>Expected IPO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="company-name">Anthropic</span></td><td>~$19B+</td><td>$380B</td><td>Possibly Oct 2026</td></tr>
+          <tr><td><span class="company-name">Databricks</span></td><td>$5.4B</td><td>$134B</td><td>Preparing</td></tr>
+          <tr><td><span class="company-name">Cursor</span></td><td>~$2B</td><td>$29-50B</td><td>TBD</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p style="margin-bottom: 8px;">
+        <strong>Token Daddy</strong> - An investment thesis by <a href="https://kuanyu.dev">Kuan Yu</a>
+      </p>
+      <p style="margin-bottom: 8px;">
+        <a href="/">Read the thesis</a> &middot; <a href="/anthropic">Anthropic case study</a> &middot; <a href="https://github.com/phuaky/token-daddy">GitHub</a>
+      </p>
+      <p>Data sourced from public filings, earnings calls, and press reports. April 2026. Not financial advice.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
