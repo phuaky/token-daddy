@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The First Token Daddy: Anthropic's 3.5GW Compute Grab</title>
+  <meta name="description" content="Anthropic went from $1B to $30B ARR in 16 months, then locked in 3.5 gigawatts of compute through 2031. This is what becoming the Token Daddy looks like.">
+  <meta property="og:title" content="The First Token Daddy: Anthropic's Compute Grab">
+  <meta property="og:description" content="$1B to $30B in 16 months. 3.5GW of compute locked through 2031. The Token Daddy thesis, proven in real time.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://token-daddy.kuanyu.dev/anthropic">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #1a1a26;
+      --text: #e4e4eb;
+      --text-dim: #8888a0;
+      --accent: #7c5cff;
+      --accent-glow: rgba(124, 92, 255, 0.15);
+      --green: #34d399;
+      --red: #f87171;
+      --orange: #fb923c;
+      --gold: #fbbf24;
+      --blue: #60a5fa;
+      --border: #1e1e2e;
+      --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo { font-weight: 700; font-size: 16px; letter-spacing: -0.5px; }
+    .nav-logo a { color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 120px 0 80px; text-align: center; position: relative; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label { font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 28px;
+      background: linear-gradient(135deg, #fff 0%, #7c5cff 50%, #34d399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub { font-size: 20px; color: var(--text-dim); max-width: 640px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-hook { font-family: var(--mono); font-size: 15px; color: var(--text-dim); padding: 16px 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; display: inline-block; }
+    .hero-hook span { color: var(--accent); }
+
+    /* Sections */
+    section { padding: 80px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 32px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px; }
+    h3 { font-size: 22px; font-weight: 600; margin: 40px 0 16px; color: var(--text); }
+    .section-sub { color: var(--text-dim); margin-bottom: 40px; font-size: 18px; }
+    p { margin-bottom: 20px; }
+
+    /* Stat Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 40px 0; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; }
+    .stat-number { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+    /* Growth Bars */
+    .growth-bars { margin: 40px 0; }
+    .growth-bar-item { margin-bottom: 16px; }
+    .growth-bar-label {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 14px;
+    }
+    .growth-bar-label span:first-child { color: var(--text); font-weight: 600; }
+    .growth-bar-label span:last-child { color: var(--text-dim); font-family: var(--mono); font-size: 13px; }
+    .growth-bar-track {
+      height: 28px; background: var(--bg-card); border-radius: 6px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .growth-bar-fill {
+      height: 100%; border-radius: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.8s ease;
+    }
+    .growth-bar-fill.slow { background: linear-gradient(90deg, #2a2a3e, #3a3a5e); }
+
+    /* Scale Comparison */
+    .scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 40px 0; }
+    .scale-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; }
+    .scale-icon { font-size: 36px; margin-bottom: 8px; }
+    .scale-value { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .scale-desc { font-size: 13px; color: var(--text-dim); }
+
+    /* Comparison Cards (3-column) */
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0; }
+    .compare-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .compare-card.winner { border-color: var(--green); box-shadow: 0 0 20px rgba(52, 211, 153, 0.1); }
+    .compare-card.loser { border-color: var(--border); opacity: 0.7; }
+    .compare-name { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .compare-badge {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 1px; padding: 4px 8px; border-radius: 4px;
+      display: inline-block; margin-bottom: 16px;
+    }
+    .compare-badge.free { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+    .compare-badge.locked { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+    .compare-list { list-style: none; font-size: 14px; color: var(--text-dim); }
+    .compare-list li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .compare-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; }
+    .compare-card.winner .compare-list li::before { background: var(--green); }
+    .compare-card:not(.winner) .compare-list li::before { background: var(--red); }
+
+    /* Flywheel */
+    .flywheel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 40px; margin: 40px 0; position: relative;
+    }
+    .flywheel-center {
+      text-align: center; padding: 24px;
+      border: 2px solid var(--accent); border-radius: 50%;
+      width: 160px; height: 160px; margin: 0 auto 32px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .flywheel-center-label { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+    .flywheel-center-value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .flywheel-nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .flywheel-node {
+      text-align: center; padding: 20px; border-radius: 8px;
+      border: 1px solid var(--border); position: relative;
+    }
+    .flywheel-node-icon { font-size: 24px; margin-bottom: 8px; }
+    .flywheel-node-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .flywheel-node-stat { font-family: var(--mono); font-size: 12px; color: var(--green); }
+    .flywheel-node-desc { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+    .flywheel-arrows {
+      text-align: center; color: var(--accent); font-size: 20px;
+      padding: 12px 0; font-family: var(--mono);
+    }
+
+    /* Analogy Card */
+    .analogy {
+      background: var(--accent-glow); border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0; padding: 20px 24px; margin: 24px 0;
+      font-size: 15px; color: var(--text-dim); line-height: 1.6;
+    }
+    .analogy-label { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+
+    /* Diff Cards (reused) */
+    .diff-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 40px 0; }
+    .diff-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+    .diff-number { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+    .diff-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+
+    /* Risk Cards */
+    .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0; }
+    .risk-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .risk-severity { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .risk-severity.high { color: var(--red); }
+    .risk-severity.medium { color: var(--orange); }
+    .risk-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .risk-card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+    /* Blockquote */
+    blockquote {
+      border-left: 3px solid var(--accent); padding: 16px 24px; margin: 32px 0;
+      background: var(--accent-glow); border-radius: 0 8px 8px 0;
+      font-style: italic; color: var(--text-dim);
+    }
+    blockquote strong { color: var(--text); font-style: normal; }
+
+    /* Connection Flow */
+    .connection-flow {
+      font-family: var(--mono); font-size: 14px; line-height: 1.5;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px; overflow-x: auto;
+      white-space: pre; color: var(--text-dim); margin: 40px 0;
+    }
+    .connection-flow .hl { color: var(--accent); }
+    .connection-flow .gr { color: var(--green); }
+    .connection-flow .gl { color: var(--gold); }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); text-decoration: none;
+      font-size: 14px; font-family: var(--mono);
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { padding: 60px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 14px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 100px 0 60px; }
+      section { padding: 60px 0; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .flywheel-nodes { grid-template-columns: 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .scale-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo"><a href="/"><span>token</span>daddy</a></div>
+      <ul class="nav-links">
+        <li><a href="/">Thesis</a></li>
+        <li><a href="/anthropic" class="active">Anthropic</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-label">Case Study #1</div>
+      <h1>The First Token&nbsp;Daddy</h1>
+      <p class="hero-sub">
+        Anthropic went from $1B to $30B ARR in 16 months, then locked in 3.5 gigawatts of compute through 2031. This is what becoming the Token Daddy looks like in real time.
+      </p>
+      <div class="hero-hook">
+        <span>$30B ARR</span> &middot; <span>3.5 GW</span> reserved &middot; <span>1,000+</span> enterprise customers at $1M+/yr
+      </div>
+    </div>
+
+    <!-- 1. Revenue Rocket -->
+    <section id="revenue">
+      <h2>1. The Revenue Rocket</h2>
+      <p class="section-sub">$1B to $30B in 16 months. This growth rate shouldn't exist in enterprise software.</p>
+
+      <p>Anthropic isn't growing fast. It's growing at a speed that breaks the mental model for what enterprise revenue can do. $1B annualized in December 2024. $9B by end of 2025. $30B by April 2026. Enterprise customers spending $1M+ per year doubled from 500 to 1,000 in under two months.</p>
+
+      <p>Companies writing seven-figure checks because Claude is doing work they can't replace. That's a different kind of traction than app downloads.</p>
+
+      <div class="analogy">
+        <div class="analogy-label">Analogy</div>
+        A restaurant that opened in January, had a line around the block by March, and by the next spring was the highest-grossing chain in the country. Except every customer spends $1M+ on dinner.
+      </div>
+
+      <h3>Time to $30B ARR</h3>
+      <div class="growth-bars">
+        <div class="growth-bar-item">
+          <div class="growth-bar-label"><span>Anthropic</span><span>~2 years</span></div>
+          <div class="growth-bar-track"><div class="growth-bar-fill" style="width: 10%"></div></div>
+        </div>
+        <div class="growth-bar-item">
+          <div class="growth-bar-label"><span>NVIDIA</span><span>~3 years (data center)</span></div>
+          <div class="growth-bar-track"><div class="growth-bar-fill slow" style="width: 15%"></div></div>
+        </div>
+        <div class="growth-bar-item">
+          <div class="growth-bar-label"><span>AWS</span><span>~15 years</span></div>
+          <div class="growth-bar-track"><div class="growth-bar-fill slow" style="width: 75%"></div></div>
+        </div>
+        <div class="growth-bar-item">
+          <div class="growth-bar-label"><span>Salesforce</span><span>~20 years</span></div>
+          <div class="growth-bar-track"><div class="growth-bar-fill slow" style="width: 100%"></div></div>
+        </div>
+        <div class="growth-bar-item">
+          <div class="growth-bar-label"><span>Google Ads</span><span>~12 years</span></div>
+          <div class="growth-bar-track"><div class="growth-bar-fill slow" style="width: 60%"></div></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">$30B</div>
+          <div class="stat-label">ARR (Apr 2026)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30x</div>
+          <div class="stat-label">Growth in 16 months</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1,000+</div>
+          <div class="stat-label">Enterprise customers ($1M+/yr)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$380B</div>
+          <div class="stat-label">Valuation</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Compute Land Grab -->
+    <section id="compute">
+      <h2>2. The Compute Land Grab</h2>
+      <p class="section-sub">Anthropic just reserved 3.5 gigawatts of Google/Broadcom TPU capacity through 2031. On top of the 1 GW they already use. That's 4.5x their current footprint.</p>
+
+      <p>AI models run on specialized chips doing math billions of times per second. You can't just buy these chips off the shelf. You reserve the right to use them, years in advance. Anthropic locked in 3.5 GW of new capacity (2027-2031), giving them a total of 4.5 GW. If you don't lock it in now, someone else takes it and you're stuck waiting.</p>
+
+      <div class="analogy">
+        <div class="analogy-label">Analogy</div>
+        In a gold rush, knowing where the gold is isn't enough. You need the mining equipment. Anthropic just reserved a massive fleet of excavators for the next four years, making them scarcer for everyone else.
+      </div>
+
+      <h3>What 3.5 GW actually looks like</h3>
+      <div class="scale-grid">
+        <div class="scale-card">
+          <div class="scale-icon">🏠</div>
+          <div class="scale-value">~2 kW</div>
+          <div class="scale-desc">Your house</div>
+        </div>
+        <div class="scale-card">
+          <div class="scale-icon">🏠 x 1.75M</div>
+          <div class="scale-value">= 3.5 GW</div>
+          <div class="scale-desc">All of Singapore's homes</div>
+        </div>
+        <div class="scale-card">
+          <div class="scale-icon">⚛️</div>
+          <div class="scale-value">~1 GW each</div>
+          <div class="scale-desc">3-4 nuclear reactors</div>
+        </div>
+        <div class="scale-card">
+          <div class="scale-icon">🏗️</div>
+          <div class="scale-value">~2 GW</div>
+          <div class="scale-desc">Almost two Hoover Dams</div>
+        </div>
+      </div>
+
+      <blockquote>
+        Total US data center power in 2024 was about 20 GW. Anthropic alone at 4.5 GW represents roughly <strong>22% of that entire industry's power draw.</strong> One company. One model family.
+      </blockquote>
+    </section>
+
+    <!-- 3. The Stacking Strategy -->
+    <section id="stacking">
+      <h2>3. The Stacking Strategy</h2>
+      <p class="section-sub">Most AI companies are tied to one cloud, one chip. Anthropic is on all three major clouds and trains on three chip architectures. They're not switching partners. They're adding them.</p>
+
+      <p>Claude is available on AWS Bedrock, Google Vertex AI, and Azure Foundry. It's the only frontier AI model on all three. They train on AWS Trainium (Project Rainier), Google TPUs, and NVIDIA GPUs. Amazon remains primary. The Google deal adds on top. No one was dropped.</p>
+
+      <div class="analogy">
+        <div class="analogy-label">Analogy</div>
+        Most bands sign with one label. Anthropic's music is on Spotify AND Apple Music AND YouTube Music, and they just booked more studio time at one studio without leaving the others. Every platform wants them because customers keep requesting their music.
+      </div>
+
+      <h3>Who has options vs. who is locked in</h3>
+      <div class="compare-grid">
+        <div class="compare-card winner">
+          <div class="compare-name">Anthropic</div>
+          <div class="compare-badge free">Maximum Freedom</div>
+          <ul class="compare-list">
+            <li>3 clouds (AWS, GCP, Azure)</li>
+            <li>3 chip types (Trainium, TPU, NVIDIA)</li>
+            <li>Can walk away from any one partner</li>
+          </ul>
+        </div>
+        <div class="compare-card loser">
+          <div class="compare-name">OpenAI</div>
+          <div class="compare-badge locked">Moderate Lock-in</div>
+          <ul class="compare-list">
+            <li>1 cloud (Azure)</li>
+            <li>1 chip (NVIDIA)</li>
+            <li>Locked in to Microsoft</li>
+          </ul>
+        </div>
+        <div class="compare-card loser">
+          <div class="compare-name">Meta</div>
+          <div class="compare-badge locked">Maximum Lock-in</div>
+          <ul class="compare-list">
+            <li>0 cloud channels</li>
+            <li>1 chip (NVIDIA)</li>
+            <li>Open-source, no enterprise sales</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The Four-Wall Moat -->
+    <section id="moat">
+      <h2>4. The Four-Wall Moat</h2>
+      <p class="section-sub">Each advantage reinforces the others. It's not one wall. It's a self-reinforcing loop that gets stronger the faster it spins.</p>
+
+      <p>Multi-cloud distribution makes multi-hardware training possible. Multi-hardware prevents cloud lock-in. Enterprise revenue funds more compute. More compute trains better models. Better models attract more enterprise customers. Attack any one side and the other three cover it.</p>
+
+      <div class="analogy">
+        <div class="analogy-label">Analogy</div>
+        A city with a river on one side, mountains on another, walls on the third, and an army on the fourth. Breach any one defense and the other three hold. That's harder to crack than any single wall, no matter how thick.
+      </div>
+
+      <h3>The Flywheel</h3>
+      <div class="flywheel">
+        <div class="flywheel-center">
+          <div class="flywheel-center-label">Everything feeds</div>
+          <div class="flywheel-center-value">$30B ARR</div>
+        </div>
+        <div class="flywheel-arrows">↓ trains on more compute &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ attracts more customers</div>
+        <div class="flywheel-nodes">
+          <div class="flywheel-node">
+            <div class="flywheel-node-icon">🧠</div>
+            <div class="flywheel-node-title">Better Models</div>
+            <div class="flywheel-node-stat">Opus, Sonnet, next-gen Claude</div>
+            <div class="flywheel-node-desc">Capability gap over competitors</div>
+          </div>
+          <div class="flywheel-node">
+            <div class="flywheel-node-icon">⚡</div>
+            <div class="flywheel-node-title">More Compute</div>
+            <div class="flywheel-node-stat">1 GW → 4.5 GW</div>
+            <div class="flywheel-node-desc">3 chip types, 3 clouds</div>
+          </div>
+          <div class="flywheel-node">
+            <div class="flywheel-node-icon">🏢</div>
+            <div class="flywheel-node-title">More Customers</div>
+            <div class="flywheel-node-stat">500 → 1,000+ at $1M+/yr</div>
+            <div class="flywheel-node-desc">Doubled in under 2 months</div>
+          </div>
+        </div>
+        <div class="flywheel-arrows">↑ generates revenue &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↑ funds infrastructure</div>
+      </div>
+    </section>
+
+    <!-- 5. The Conditional Bet -->
+    <section id="bet">
+      <h2>5. The Conditional Bet</h2>
+      <p class="section-sub">Everyone in this chain is betting that demand for Claude keeps climbing. At $30B ARR, that's less of a caveat and more of a flex. But it's still a bet.</p>
+
+      <p>Broadcom's SEC filing literally says this deal depends on Anthropic's "continued commercial success." The $30B raise at $380B valuation assumes it. The potential October 2026 IPO at $400-500B assumes it. Every partner, investor, and chip supplier is making the same wager: that enterprises keep writing bigger checks for Claude.</p>
+
+      <div class="analogy">
+        <div class="analogy-label">Analogy</div>
+        A city building a massive new highway because traffic projections say 10x more cars in 5 years. If those cars never show up, you built an expensive road to nowhere. If they DO show up and you didn't build it, gridlock kills your economy. Anthropic is betting on the traffic.
+      </div>
+
+      <h3>Risks to watch</h3>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div class="risk-severity high">High</div>
+          <h4>Demand Plateau</h4>
+          <p>AI hits a usefulness ceiling for enterprises. The $1M checks stop growing. Growth decelerates from 30x to 2x.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity high">High</div>
+          <h4>Commoditization</h4>
+          <p>Open-source models become "good enough" for free. Llama 5 or Mistral Large closes the capability gap. Pricing power evaporates.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity medium">Medium</div>
+          <h4>Infrastructure Mismatch</h4>
+          <p>Locked into TPU hardware that becomes suboptimal. A new chip architecture emerges that makes TPUs look slow.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-severity medium">Medium</div>
+          <h4>Revenue Concentration</h4>
+          <p>1,000 big customers is powerful but fragile. Lose 50 of them and the growth story cracks. Enterprise churn at this scale is existential.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Connects -->
+    <section id="connection">
+      <h2>How It All Connects</h2>
+      <p class="section-sub">The Token Daddy thesis, playing out in front of us.</p>
+
+      <div class="connection-flow">
+  Claude is useful  ──▶  Enterprises pay $1M+  ──▶  <span class="gr">$30B revenue</span>
+       │                                                  │
+       │                  funds                           │
+       │◀─────────────────────────────────────────────────┘
+       │
+       ▼
+  Revenue justifies  ──▶  Lock in <span class="hl">3.5GW TPUs</span>  ──▶  Train better models
+  infrastructure           (land grab)                     │
+                                                           │
+       ┌───────────────────────────────────────────────────┘
+       │
+       ▼
+  Better models  ──▶  More enterprises adopt  ──▶  <span class="gl">More revenue</span>
+  <span class="hl">(the loop accelerates)</span></div>
+
+      <blockquote>
+        <strong>The part most people miss:</strong> Anthropic being on all three clouds isn't just a distribution advantage. It's a power dynamic inversion. AWS can't drop Anthropic without losing customers to Google Cloud and Azure, who still have Claude. Google can't either. Each cloud competes to give Anthropic better deals because the alternative is enterprises leaving for a cloud that HAS Claude. Anthropic turned a vendor-platform relationship into mutual dependency. They're the only AI company that can survive losing any single cloud partner.
+      </blockquote>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p style="margin-bottom: 8px;">
+        <strong>Token Daddy</strong> - An investment thesis by <a href="https://kuanyu.dev">Kuan Yu</a>
+      </p>
+      <p style="margin-bottom: 8px;">
+        <a href="/">Read the full thesis</a> &middot; <a href="https://github.com/phuaky/token-daddy">GitHub</a>
+      </p>
+      <p>Built with AI. Shipped from Singapore. April 2026.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
