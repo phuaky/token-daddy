@@ -522,6 +522,97 @@
 
     .nav-links a:hover { color: var(--text); }
 
+    /* Ecosystem Map */
+    .eco-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 32px 0 24px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .eco-legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+    .eco-swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .eco-swatch.pub { background: rgba(52, 211, 153, 0.1); border: 1px solid var(--green); }
+    .eco-swatch.priv { background: var(--bg); border: 1px dashed rgba(136, 136, 160, 0.5); }
+    .eco-swatch.tool { background: var(--accent-glow); border: 1px solid var(--accent); }
+
+    .eco-stack { margin: 32px 0; }
+
+    .eco-layer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: all 0.2s ease;
+    }
+
+    .eco-layer:hover { border-color: var(--accent); }
+
+    .eco-layer.foundation {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .eco-layer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .eco-layer-name { font-size: 17px; font-weight: 600; }
+
+    .eco-layer-role { font-size: 13px; color: var(--text-dim); font-family: var(--mono); }
+
+    .eco-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-left: 10px;
+    }
+
+    .eco-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .eco-chip {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .eco-chip .name { font-size: 14px; font-weight: 600; }
+    .eco-chip .meta { font-family: var(--mono); font-size: 11px; }
+
+    .eco-chip.pub { background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .eco-chip.pub .meta { color: var(--green); }
+
+    .eco-chip.priv { background: var(--bg); border: 1px dashed rgba(136, 136, 160, 0.35); }
+    .eco-chip.priv .name { color: var(--text-dim); }
+    .eco-chip.priv .meta { color: var(--text-dim); }
+
+    .eco-chip.tool { background: var(--accent-glow); border: 1px solid var(--accent); }
+    .eco-chip.tool .meta { color: var(--accent); }
+
+    .eco-flow-arrow {
+      text-align: center;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin: 12px 0;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .hero { padding: 100px 0 60px; }
@@ -545,6 +636,7 @@
       <ul class="nav-links">
         <li><a href="#taxonomy">Taxonomy</a></li>
         <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#ecosystem">Ecosystem</a></li>
         <li><a href="/anthropic">Anthropic</a></li>
         <li><a href="/supply-chain">Supply Chain</a></li>
       </ul>
@@ -812,6 +904,90 @@
 
       <blockquote>
         DeepSeek V3.2 charges $0.14/M input tokens. Claude Opus charges $5.00. That's a 36x spread. The pricing power sits with whoever has the best model AND the most compute, not one or the other.
+      </blockquote>
+    </section>
+
+    <!-- Ecosystem Map -->
+    <section id="ecosystem">
+      <h2>The Ecosystem: Who You Can Actually Buy</h2>
+      <p class="section-sub">The thesis in market form. Four layers, the major players mapped &mdash; color-coded by whether you can own them. The frontier intelligence is mostly locked behind private valuations. The compute beneath it trades on the open market. <em>As of June 2026.</em></p>
+
+      <div class="eco-legend">
+        <span><i class="eco-swatch pub"></i> Publicly traded &mdash; has a ticker</span>
+        <span><i class="eco-swatch priv"></i> Private &mdash; can't buy yet</span>
+        <span><i class="eco-swatch tool"></i> The layer / a tool</span>
+      </div>
+
+      <div class="eco-stack">
+        <div class="eco-layer">
+          <div class="eco-layer-head">
+            <span class="eco-layer-name">Applications &amp; Agents</span>
+            <span class="eco-layer-role">thin shells over rented compute</span>
+          </div>
+          <div class="eco-chips">
+            <div class="eco-chip pub"><span class="name">Palantir</span><span class="meta">PLTR</span></div>
+            <div class="eco-chip priv"><span class="name">Cursor</span><span class="meta">private</span></div>
+            <div class="eco-chip priv"><span class="name">Perplexity</span><span class="meta">private</span></div>
+            <div class="eco-chip priv"><span class="name">Most AI apps</span><span class="meta">features, not stocks</span></div>
+          </div>
+        </div>
+        <div class="eco-flow-arrow">&#9660; apps call models</div>
+
+        <div class="eco-layer">
+          <div class="eco-layer-head">
+            <span class="eco-layer-name">Frontier Models &amp; Labs</span>
+            <span class="eco-layer-role">the intelligence &mdash; mostly locked private</span>
+          </div>
+          <div class="eco-chips">
+            <div class="eco-chip priv"><span class="name">OpenAI</span><span class="meta">~$852B &middot; IPO?</span></div>
+            <div class="eco-chip priv"><span class="name">Anthropic</span><span class="meta">~$965B &middot; S-1 filed</span></div>
+            <div class="eco-chip priv"><span class="name">Mistral</span><span class="meta">~&euro;20B</span></div>
+            <div class="eco-chip priv"><span class="name">Cohere</span><span class="meta">~$7B</span></div>
+            <div class="eco-chip priv"><span class="name">DeepSeek</span><span class="meta">private</span></div>
+            <div class="eco-chip priv"><span class="name">Thinking Machines</span><span class="meta">~$50B</span></div>
+            <div class="eco-chip priv"><span class="name">SSI</span><span class="meta">private</span></div>
+            <div class="eco-chip pub"><span class="name">Zhipu / Z.ai</span><span class="meta">02513.HK</span></div>
+            <div class="eco-chip pub"><span class="name">xAI / SpaceX</span><span class="meta">SPCX</span></div>
+            <div class="eco-chip pub"><span class="name">Gemini / DeepMind</span><span class="meta">via GOOGL</span></div>
+          </div>
+        </div>
+        <div class="eco-flow-arrow">&#9660; models train &amp; serve on GPUs</div>
+
+        <div class="eco-layer">
+          <div class="eco-layer-head">
+            <span class="eco-layer-name">Cloud &amp; GPU Infrastructure</span>
+            <span class="eco-layer-role">rents GPUs at scale &mdash; almost all public</span>
+          </div>
+          <div class="eco-chips">
+            <div class="eco-chip pub"><span class="name">CoreWeave</span><span class="meta">CRWV</span></div>
+            <div class="eco-chip pub"><span class="name">Nebius</span><span class="meta">NBIS</span></div>
+            <div class="eco-chip pub"><span class="name">Microsoft</span><span class="meta">MSFT</span></div>
+            <div class="eco-chip pub"><span class="name">Amazon</span><span class="meta">AMZN</span></div>
+            <div class="eco-chip pub"><span class="name">Alphabet</span><span class="meta">GOOGL</span></div>
+            <div class="eco-chip pub"><span class="name">Alibaba Cloud</span><span class="meta">BABA</span></div>
+          </div>
+        </div>
+        <div class="eco-flow-arrow">&#9660; clouds are built on silicon</div>
+
+        <div class="eco-layer foundation">
+          <div class="eco-layer-head">
+            <span class="eco-layer-name">Compute &amp; Silicon<span class="eco-tag">The Token Daddy Layer</span></span>
+            <span class="eco-layer-role">holds the GPUs &middot; decides who builds &middot; all public</span>
+          </div>
+          <div class="eco-chips">
+            <div class="eco-chip pub"><span class="name">NVIDIA</span><span class="meta">NVDA</span></div>
+            <div class="eco-chip pub"><span class="name">TSMC</span><span class="meta">TSM</span></div>
+            <div class="eco-chip pub"><span class="name">AMD</span><span class="meta">AMD</span></div>
+            <div class="eco-chip pub"><span class="name">Broadcom</span><span class="meta">AVGO</span></div>
+            <div class="eco-chip pub"><span class="name">Cambricon</span><span class="meta">688256.SH</span></div>
+            <div class="eco-chip pub"><span class="name">Cerebras</span><span class="meta">CBRS</span></div>
+            <div class="eco-chip pub"><span class="name">Astera Labs</span><span class="meta">ALAB</span></div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote>
+        Ownership concentrates at the bottom of the stack. The frontier labs everyone talks about are a wall of private valuations &mdash; of the pure labs, only Zhipu and the xAI/SpaceX combo trade publicly. <strong>You can buy the GPUs. You can't (yet) buy the geniuses.</strong>
       </blockquote>
     </section>
 
