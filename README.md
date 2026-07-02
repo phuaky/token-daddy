@@ -2,6 +2,8 @@
 
 An investment thesis on compute power as the new scarcity.
 
+**Canonical essay:** [phuaky.com/journal/2026/token-daddy/](https://phuaky.com/journal/2026/token-daddy/) — the written form lives there; this repo is the interactive site.
+
 Sugar daddies have money. Drug lords have drugs. Oil sheiks have oil. In the AI age, the person holding the GPUs decides who gets to build.
 
 **Live at:** [token-daddy.kuanyu.dev](https://token-daddy.kuanyu.dev)
@@ -23,4 +25,4 @@ Static HTML + CSS. No framework. Deployed to Cloudflare Pages.
 
 ## Author
 
-[Kuan Yu](https://kuanyu.dev) - Singapore
+[Kuan Yu](https://phuaky.com) - Singapore
